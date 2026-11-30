@@ -559,6 +559,56 @@ li{margin-bottom:.45em;}
   .field-row{grid-template-columns:1fr;}
 }
 
+/* ---------- Legal (privacy + terms, short) ---------- */
+.legal-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:1.4rem;margin-top:2.4rem;align-items:start;
+}
+@media (max-width:900px){.legal-grid{grid-template-columns:1fr;}}
+
+.legal-card{
+  background:var(--cream);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:1.4rem 1.5rem;
+  box-shadow:var(--shadow-soft);
+}
+.legal-card > summary{
+  cursor:pointer;list-style:none;
+  font-family:"Fraunces",serif;font-size:1.25rem;font-weight:600;
+  color:var(--pine);line-height:1.3;
+  padding-right:2.6rem;position:relative;
+}
+.legal-card > summary::-webkit-details-marker{display:none;}
+.legal-card > summary::after{
+  content:"+";position:absolute;right:0;top:50%;transform:translateY(-50%);
+  font-size:1.7rem;font-weight:400;color:var(--clay);line-height:1;
+}
+.legal-card[open] > summary::after{content:"–";}
+.legal-card[open] > summary{padding-bottom:.9rem;border-bottom:1px solid var(--line);}
+.legal-body{padding-top:1.1rem;font-size:.96rem;color:var(--muted);}
+.legal-body h4{
+  font-family:"Inter",sans-serif;font-size:.82rem;font-weight:700;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--clay-dark);
+  margin:1.1rem 0 .45rem;
+}
+.legal-body h4:first-child{margin-top:0;}
+.legal-body p{margin-bottom:.7rem;}
+.legal-body ul{padding-left:1.1rem;margin-bottom:.7rem;}
+.legal-body li{margin-bottom:.35rem;}
+.legal-body p:last-child{margin-bottom:0;}
+.legal-updated{
+  margin-top:1.1rem;padding-top:.9rem;border-top:1px dashed var(--line);
+  font-size:.85rem;color:var(--muted);font-style:italic;
+}
+.legal-note{
+  display:flex;gap:.6rem;align-items:flex-start;
+  margin-top:1.6rem;padding:1rem 1.2rem;
+  background:var(--sage-light);border-radius:var(--radius-sm);
+  font-size:.94rem;color:var(--pine);
+}
+.legal-note svg{width:20px;height:20px;color:var(--pine-soft);flex:none;margin-top:.15rem;}
+
 /* ---------- Footer ---------- */
 .footer{
   background:var(--pine);color:rgba(255,251,244,.78);
@@ -1224,6 +1274,88 @@ li{margin-bottom:.45em;}
     </div>
   </section>
 
+  <!-- ================= LEGAL: PRIVACY + TERMS (short) ================= -->
+  <section class="section section--sand section--tight" id="legal" aria-labelledby="legal-title">
+    <div class="wrap">
+      <p class="eyebrow">The fine print</p>
+      <h2 id="legal-title">Privacy &amp; terms, in plain English</h2>
+      <p class="lede">Short versions, because nobody should need a lawyer to book a yoga class. Click either box to open the details.</p>
+
+      <div class="legal-grid">
+
+        <!-- PRIVACY -->
+        <details class="legal-card" id="privacy">
+          <summary>Privacy Policy — the short version</summary>
+          <div class="legal-body">
+            <h4>What we collect</h4>
+            <p>Only what you give us on the booking form: your name, email, optional phone number, and anything you choose to write about your mobility or health. Plus basic anonymous analytics (pages visited, device type) to keep the site working.</p>
+
+            <h4>Why we collect it</h4>
+            <ul>
+              <li>To reply to your free-class request and arrange your class.</li>
+              <li>To let your teacher know what to modify for your body.</li>
+              <li>To send occasional class updates — only if you tick the opt-in box.</li>
+            </ul>
+
+            <h4>What we never do</h4>
+            <p>We do <strong>not</strong> sell, rent or trade your details. We don't run third-party advertising trackers. We don't share health notes with anyone except the teacher taking your class.</p>
+
+            <h4>Who else sees it</h4>
+            <p>Our email provider and website host process data on our behalf under contract. Payment, if you subscribe, is handled by a PCI-compliant processor — we never see or store your card number.</p>
+
+            <h4>Your choices</h4>
+            <p>Email <a href="mailto:privacy@elderevent.site">privacy@elderevent.site</a> to see, correct or delete your data, or to unsubscribe. We respond within 30 days. California residents have additional rights under the CCPA/CPRA; we honour those requests the same way.</p>
+
+            <h4>Cookies</h4>
+            <p>We use one essential cookie to remember your text-size and contrast preferences. No advertising cookies. Clearing your browser removes it.</p>
+
+            <p class="legal-updated">Last updated: January 2025 · elderevent.site</p>
+          </div>
+        </details>
+
+        <!-- TERMS -->
+        <details class="legal-card" id="terms">
+          <summary>Terms of Service — the short version</summary>
+          <div class="legal-body">
+            <h4>Using this site</h4>
+            <p>elderevent.site is operated by Elderevent LLC, Asheville, NC. By booking a class or using the site you agree to these terms. Content and photos are ours or used with permission — please don't copy them without asking.</p>
+
+            <h4>Health &amp; safety</h4>
+            <p>Yoga is movement, not medicine. Elderevent is not a medical provider and nothing here is medical advice. Talk to your doctor before starting any new exercise programme, especially after surgery, a fall, or a change in medication. Stop and tell your teacher if anything hurts.</p>
+
+            <h4>Bookings &amp; payments</h4>
+            <ul>
+              <li>Your first class is free; no card is required for it.</li>
+              <li>Memberships and class packs are billed in advance and renew monthly unless cancelled.</li>
+              <li>Cancel or pause anytime by phone or email — no fees, no forms.</li>
+              <li>Refunds for unused class packs are available within 30 days of purchase.</li>
+            </ul>
+
+            <h4>Cancellations &amp; lateness</h4>
+            <p>Please cancel at least 4 hours before a studio class so someone else can take the spot. No-shows three times in a month may pause your booking access — we'll always talk to you first.</p>
+
+            <h4>Online classes</h4>
+            <p>You're responsible for a safe space at home: a sturdy chair, clear floor, and a wall within reach. Live sessions are not recorded for students, but we may record the teacher's view for the replay library — students are not identifiable unless you choose to turn your camera on.</p>
+
+            <h4>Liability</h4>
+            <p>You take part at your own risk and confirm you're physically able to do so. To the fullest extent allowed by law, Elderevent's liability is limited to the amount you paid us in the previous three months. Nothing here limits rights you have under North Carolina or federal consumer law.</p>
+
+            <h4>Questions</h4>
+            <p>Email <a href="mailto:legal@elderevent.site">legal@elderevent.site</a> or call (828) 555-0142. These terms are governed by the laws of North Carolina.</p>
+
+            <p class="legal-updated">Last updated: January 2025 · elderevent.site</p>
+          </div>
+        </details>
+
+      </div>
+
+      <div class="legal-note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>
+        <span>Need the full documents, a data-deletion confirmation, or an accessibility statement? Call us at <a href="tel:+18285550142">(828) 555-0142</a> or email <a href="mailto:hello@elderevent.site">hello@elderevent.site</a> — we'll send them over the same day.</span>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <!-- ================= FOOTER ================= -->
@@ -1275,8 +1407,13 @@ li{margin-bottom:.45em;}
     </div>
 
     <div class="footer-bottom">
-      <span>© <span id="year">2025</span> Elderevent · elderevent.site · All rights reserved.</span>
-      <span>Not a medical provider. Consult your physician before starting a new exercise program.</span>
+      <span>© <span id="year">2025</span> Elderevent LLC · elderevent.site · All rights reserved.</span>
+      <span>
+        <a href="#privacy">Privacy</a> ·
+        <a href="#terms">Terms</a> ·
+        <a href="#legal">Accessibility</a>
+      </span>
+      <span>Not a medical provider. Consult your physician before starting a new exercise programme.</span>
     </div>
   </div>
 </footer>
@@ -1373,6 +1510,20 @@ li{margin-bottom:.45em;}
   /* ---------- Footer year ---------- */
   var yearEl = document.getElementById('year');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+  /* ---------- Open privacy/terms if linked with a hash ---------- */
+  function openHashLegal() {
+    var id = window.location.hash.replace('#', '');
+    if (id === 'privacy' || id === 'terms') {
+      var el = document.getElementById(id);
+      if (el && el.tagName === 'DETAILS') {
+        el.open = true;
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+  }
+  window.addEventListener('hashchange', openHashLegal);
+  openHashLegal();
 })();
 </script>
 </body>
